@@ -5,7 +5,7 @@ import struct
 import zlib
 from pathlib import Path
 
-RES = Path("/workspace/mods/miners-toolkit/src/main/resources/assets/minerstoolkit")
+RES = Path(__file__).resolve().parent.parent / "src/main/resources/assets/minerstoolkit"
 
 TRANSPARENT = (0, 0, 0, 0)
 RING = (206, 210, 220, 255)

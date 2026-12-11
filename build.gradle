@@ -38,6 +38,25 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = "UTF-8"
 }
 
+// 贴图是「生成产物」:仓库不保存二进制文件(贴图由 tools/make_textures.py 生成)。
+// 这里只做存在性校验——缺贴图就明确报错,避免构建出没有模型的 jar。
+tasks.register('checkTextures') {
+	def required = [
+			file('src/main/resources/assets/minerstoolkit/textures/item/ore_detector.png'),
+			file('src/main/resources/assets/minerstoolkit/icon.png')
+	]
+	inputs.files(required)
+	doLast {
+		def missing = required.findAll { !it.exists() }
+		if (!missing.isEmpty()) {
+			throw new GradleException(
+					"缺少贴图: " + missing*.name.join(', ')
+					+ "。请先运行  python3 tools/make_textures.py  生成贴图后重试。")
+		}
+	}
+}
+processResources.dependsOn 'checkTextures'
+
 java {
 	withSourcesJar()
 	sourceCompatibility = JavaVersion.VERSION_25
