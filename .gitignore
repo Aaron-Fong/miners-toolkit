@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# 保留 wrapper 本体（上面的通配不会命中它，这里再确认一次）
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# Fabric / Loom 本地开发目录
+run/
+remappedSrc/
+.architectury-transformer/
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
