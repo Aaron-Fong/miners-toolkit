@@ -39,12 +39,20 @@
 ```bash
 git clone https://github.com/Aaron-Fong/miners-toolkit.git
 cd miners-toolkit
-./gradlew build
+
+# 1) 生成贴图(仓库不保存二进制贴图,脚本用纯标准库实现)
+python3 tools/make_textures.py
+
+# 2) 构建(需要 JDK 25 + Gradle 9.8.2)
+gradle build
 ```
 
 产物在 `build/libs/miners-toolkit-<版本>.jar`。
 
-> 需要 **JDK 25**。Gradle 版本由 wrapper 固定为 9.8.2（见 `gradle/wrapper/gradle-wrapper.properties`）。
+> **为什么没有 `./gradlew`**：Gradle wrapper 的 `gradle-wrapper.jar` 是二进制文件，
+> 本仓库通过 GitHub API 写入，二进制无法经 API 原样传输，因此不入库。
+> 需要 wrapper 的话执行 `gradle wrapper --gradle-version 9.8.2` 即可生成。
+> 构建脚本会在贴图缺失时明确报错，不会悄悄打出没有模型的 jar。
 
 ## 版本分支约定
 

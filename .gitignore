@@ -26,3 +26,13 @@ remappedSrc/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- 不入库的二进制/生成产物 ----
+# 贴图由 tools/make_textures.py 生成(纯标准库脚本),仓库不保存二进制
+src/main/resources/assets/minerstoolkit/textures/item/ore_detector.png
+src/main/resources/assets/minerstoolkit/icon.png
+# Gradle wrapper 的 jar 是二进制;需要时运行 gradle wrapper --gradle-version 9.8.2 重新生成
+gradle/wrapper/gradle-wrapper.jar
+gradle/wrapper/gradle-wrapper.properties
+gradlew
+gradlew.bat
