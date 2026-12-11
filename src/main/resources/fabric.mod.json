@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "minerstoolkit",
+	"version": "${version}",
+	"name": "Miner's Toolkit",
+	"description": "矿工助手 — 坐标面板、矿脉探测器和快捷指令,给挖矿玩家的一套轻量工具。",
+	"authors": [
+		"MCode"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/minerstoolkit/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.minerstoolkit.MinerToolkit"
+		],
+		"client": [
+			"com.example.minerstoolkit.client.MinerToolkitClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
