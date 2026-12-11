@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minerstoolkit:item/ore_detector"
+  }
+}
